@@ -35,11 +35,85 @@ document.querySelectorAll('.stack-card, .project-card, .value-item').forEach(el 
 
 /* ─── FONT GLITCH EFFECT ─── */
 const fontFamilies = [
-  'Arial', 'Verdana', 'Georgia', 'Times New Roman', 
-  'Courier New', 'Brush Script MT', 'Impact', 
-  'Trebuchet MS', 'Arial Black', 'Lucida Console',
-  'Tahoma', 'Franklin Gothic Medium', 'Palatino'
+'Rubik Glitch',        // Efeito glitch embutido
+  'Press Start 2P',      // Pixel art/retro games
+  'VT323',               // Terminal retro
+  'Wallpoet',            // Estilo futurista
+  'Orbitron',            // Tecnológico/espacial
+  'Syncopate',           // Moderno/espacial
+  'Black Ops One',       // Militar/estilo call of duty
+  'Megrim',              // Futurista minimalista
+  'Rajdhani',            // Moderno/industrial
+  'Gruppo',              // Geométrico/tecnológico
+  
+  // ===== FONTES DECORATIVAS/ARTÍSTICAS =====
+  'Bungee Shade',        // 3D com sombra
+  'Bungee Inline',       // Inline 3D
+  'Bungee Outline',      // Contorno 3D
+  'Monoton',             // Ondulado psicodélico
+  'Monofett',            // Estilo LCD digital
+  'Geostar Fill',        // Estrelado/cósmico
+  'Rampart One',         // 3D inflado
+  'Shrikhand',           // Indiano/extravagante
+  'Fredoka One',         // Divertido/infantil
+  'Luckiest Guy',        // Estilo quadrinhos
+  'Bangers',             // Quadrinhos/explosivo
+  'Sigmar One',          // Estilo heavy metal
+  'Ultra',               // Pesado/impactante
+  'Staatliches',         // Pôster alemão
+  'Zilla Slab Highlight', // Destaque agressivo
+  
+  // ===== FONTES GÓTICAS/MISTERIOSAS =====
+  'Creepster',           // Terror/zumbi
+  'UnifrakturMaguntia',  // Gótica medieval
+  'New Rocker',          // Rock/metal
+  'Jolly Lodger',        // Pirata/misterioso
+  'Mystery Quest',       // Aventura/mistério
+  'Emilys Candy',        // Gótica doce
+  'Diplomata SC',        // Medieval elegante
+  'Gravitas One',        // Pesado/dramático
+  
+  // ===== FONTES CALIGRÁFICAS/ORGANICAS =====
+  'Great Vibes',         // Caligrafia elegante
+  'Tangerine',           // Caligrafia fluida
+  'Sofia',               // Caligrafia romântica
+  'Mr Dafoe',            // Caligrafia artística
+  'Cedarville Cursive',  // Escrita manual
+  'Shadows Into Light',  // Escrita informal
+  'Reenie Beanie',       // Escrita infantil
+  'Architects Daughter', // Letra de arquiteto
+  'Gloria Hallelujah',   // Escrita vibrante
+  'Sriracha',            // Orgânica/asiática
+  
+  // ===== FONTES CULTURAIS/ÉTNICAS =====
+  'East Sea Dokdo',      // Coreana/artística
+  'ZCOOL KuaiLe',        // Chinesa/divertida
+  'DotGothic16',         // Japonesa/retro
+  'Hanalei Fill',        // Havaiana/tropical
+  'Henny Penny',         // Grotesca/divertida
+  
+  // ===== FONTES RETRO/VINTAGE =====
+  'Special Elite',       // Máquina de escrever
+  'Fredericka the Great', // Art déco vintage
+  'Emblema One',         // Retro quadrinho
+  'Ruslan Display',      // Russa/artística
+  'Mountains of Christmas', // Natalina/vintage
+  
+  // ===== FONTES LÚDICAS/DIFERENTES =====
+  'Oi',                  // Redonda/minimalista
+  'Rubik Marker Hatch',  // Marcador rabiscado
+  'Knewave',             // Ondulada psicodélica
+  'Chango',              // Divertida/redonda
+  'Iceberg',             // Geométrica fresca
+  'Smokum',              // Estilo cowboy
+  'Yellowtail',          // Casual/descontraída
+  'Lobster',             // Clássica arredondada
+  'Righteous',           // Impactante/curvas
+  'Amatic SC',           // Capital fina
+  'Train One',           // Estilo trem/industrial
+  'Rochester'            // Vintage/elegante
 ];
+
 
 // Armazena a última fonte de cada caractere para evitar repetições
 let lastFontIndex = {};
