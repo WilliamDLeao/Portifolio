@@ -165,6 +165,13 @@ function updateFonts() {
 
 // Inicializa o efeito quando o DOM estiver carregado
 document.addEventListener('DOMContentLoaded', () => {
+  // Carrega dinamicamente as fontes usadas no glitch effect
+  const fontUrl = "https://fonts.googleapis.com/css2?" + fontFamilies.map(f => `family=${f.replace(/ /g, '+')}`).join('&') + "&display=swap";
+  const link = document.createElement('link');
+  link.href = fontUrl;
+  link.rel = 'stylesheet';
+  document.head.appendChild(link);
+
   const heroTitleElements = document.querySelectorAll('.hero-title .normal');
   
   if (heroTitleElements.length > 0) {
