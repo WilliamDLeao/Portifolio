@@ -23,6 +23,14 @@
     --purple-bg: #e9dffc;
     --purple-border: #be9ff6;
     --purple-text: #784dc7;
+
+    /* PUNK TOKENS */
+    --punk-yellow: #f2e8cf;
+    --punk-black: #1a1a1a;
+    --punk-white: #f4f1de;
+    --punk-shadow: 8px 8px 0px var(--punk-black);
+    --punk-border-width: 3px;
+    --noise-opacity: 0.05;
   }
 
   /* ─── BASE ─── */
@@ -39,11 +47,37 @@
     content: '';
     position: fixed;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.08; /* Increased for grit */
     pointer-events: none;
     z-index: 9999;
-    mix-blend-mode: soft-light;
+    mix-blend-mode: multiply;
+  }
+
+  /* ─── PULP TEXTURE ─── */
+  .pulp-texture {
+    background-color: var(--punk-yellow);
+    background-image: 
+      url("imgs/Random static.webp"),
+      radial-gradient(circle, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 400px, 4px 4px;
+    background-blend-mode: multiply, normal;
+  }
+
+  .torn-divider {
+    height: 100px;
+    background: var(--punk-black);
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    margin-top: -50px;
+    margin-bottom: -50px;
+    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L10 10 L20 0 L30 15 L40 5 L50 20 L60 0 L70 10 L80 0 L90 20 L100 5 L110 15 L120 0 L130 10 L140 0 L150 20 L160 5 L170 15 L180 0 L190 10 L200 0 L210 20 L220 5 L230 15 L240 0 L250 10 L260 0 L270 20 L280 5 L290 15 L300 0 L310 10 L320 0 L330 20 L340 5 L350 15 L360 0 L370 10 L380 0 L390 20 L400 5 L410 15 L420 0 L430 10 L440 0 L450 20 L460 5 L470 15 L480 0 L490 10 L500 0 L510 20 L520 5 L530 15 L540 0 L550 10 L560 0 L570 20 L580 5 L590 15 L600 0 L610 10 L620 0 L630 20 L640 5 L650 15 L660 0 L670 10 L680 0 L690 20 L700 5 L710 15 L720 0 L730 10 L740 0 L750 20 L760 5 L770 15 L780 0 L790 10 L800 0 L810 20 L820 5 L830 15 L840 0 L850 10 L860 0 L870 20 L880 5 L890 15 L900 0 L910 10 L920 0 L930 20 L940 5 L950 15 L960 0 L970 10 L980 0 L990 20 L1000 0 V100 H0 Z' fill='black'/%3E%3C/svg%3E");
+    mask-size: 100% 100%;
+  }
+
+  .torn-divider.reverse {
+    transform: rotate(180deg);
   }
 
   /* ─── SCROLLBAR ─── */
@@ -149,6 +183,7 @@
     right: 1vw;
     transform: translateY(-50%); /* Garante que as letras cresçam a partir do meio da barra, não tocando as bordas facilmente */
     pointer-events: none; /* Previne bloqueio de cliques/interações no hero-body */
+    letter-spacing: 4px;
   }
 
  
@@ -252,17 +287,50 @@
 
   .section-title {
     font-size: clamp(60px, 8vw, 120px);
-    font-weight: 800;
+    font-weight: 900;
     text-transform: uppercase;
-    line-height: 0.9;
+    line-height: 0.85;
+    font-family: 'Staatliches', sans-serif;
+    letter-spacing: 2px;
+    background: var(--red);
+    color: var(--white);
+    display: inline-block;
+    padding: 10px 30px;
+    transform: rotate(-1deg);
+    box-shadow: 10px 10px 0px var(--punk-black);
+    margin-bottom: 40px;
   }
 
   /* ════════════════════════════════
     STACK SECTION
     ════════════════════════════════ */
   #stack {
-    padding-bottom: 80px;
-    border-bottom: 1px solid #303030;
+    padding-top: 100px;
+    padding-bottom: 120px;
+    border-bottom: 8px solid var(--punk-black);
+    background-color: var(--punk-yellow);
+    background-image: url("imgs/Random static.webp");
+    background-blend-mode: multiply;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background Clipping Decoration */
+  #stack::before {
+    content: "LOREM IPSUM DOLOR SIT AMET CONSECTETUR ADIPISCING ELIT SED DO EIUSMOD TEMPOR INCIDIDUNT UT LABORE ET DOLORE MAGNA ALIQUA.";
+    position: absolute;
+    font-family: 'Special Elite', cursive;
+    font-size: 80px;
+    line-height: 0.8;
+    color: var(--punk-black);
+    opacity: 0.07;
+    width: 300px;
+    word-break: break-all;
+    top: 10%;
+    left: -50px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: 0;
   }
 
   .stack-grid {
@@ -273,15 +341,28 @@
   }
 
   .stack-card {
-    background: var(--white);
-    border: 1px solid #000;
-    border-radius: 10px;
-    padding: 28px;
-    color: var(--dark);
-    transition: transform 0.2s;
+    background: var(--punk-white);
+    border: none;
+    padding: 40px 30px;
+    color: var(--punk-black);
+    position: relative;
+    transition: all 0.2s;
+    /* Torn paper effect */
+    clip-path: polygon(
+      0% 2%, 10% 0%, 20% 3%, 30% 1%, 40% 2%, 50% 0%, 60% 2%, 70% 1%, 80% 3%, 90% 0%, 100% 2%,
+      100% 98%, 90% 100%, 80% 97%, 70% 99%, 60% 98%, 50% 100%, 40% 97%, 30% 99%, 20% 98%, 10% 100%, 0% 97%
+    );
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
   }
 
-  .stack-card:hover { transform: translateY(-4px); }
+  .stack-card:nth-child(odd) { transform: rotate(-1.5deg); }
+  .stack-card:nth-child(even) { transform: rotate(1.2deg); }
+
+  .stack-card:hover { 
+    transform: scale(1.02) rotate(0deg) !important;
+    z-index: 10;
+    background: var(--white);
+  }
 
   .stack-card-icon {
     font-size: 32px;
@@ -289,17 +370,21 @@
   }
 
   .stack-card h3 {
-    font-size: 20px;
-    font-weight: 900;
+    font-size: 24px;
+    font-weight: 800;
     margin-bottom: 8px;
-    color: #111;
+    color: var(--punk-black);
+    font-family: 'Staatliches', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
   }
 
   .stack-card p {
-    font-size: 14px;
-    color: #555;
-    line-height: 1.5;
-    margin-bottom: 14px;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    font-family: 'Special Elite', cursive;
   }
 
   .stack-tags {
@@ -309,64 +394,120 @@
   }
 
   .stack-tag {
-    background: #f0f0f0;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    padding: 3px 10px;
-    font-size: 12px;
-    color: #444;
-    font-weight: 600;
+    background: var(--punk-black);
+    border: none;
+    border-radius: 0;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--white);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: 'Staatliches', sans-serif;
+    letter-spacing: 1px;
+    transform: skew(-5deg);
   }
 
   /* ════════════════════════════════
     PROJECTS SECTION
     ════════════════════════════════ */
   #projetos {
-    padding-bottom: 80px;
-    border-bottom: 1px solid #303030;
+    padding-top: 80px;
+    padding-bottom: 120px;
+    border-bottom: 8px solid var(--red);
+    background-color: var(--punk-black);
+    background-image: url("imgs/Random static.webp");
+    background-blend-mode: overlay;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #projetos::after {
+    content: "NEWS FLASH: LOCAL DEVELOPER CREATES STUNNING PUNK PORTFOLIO! READ ALL ABOUT IT IN THIS SPECIALLY CRAFTED ZINE LAYOUT.";
+    position: absolute;
+    font-family: 'Staatliches', sans-serif;
+    font-size: 120px;
+    line-height: 0.9;
+    color: var(--white);
+    opacity: 0.05;
+    width: 600px;
+    bottom: -100px;
+    right: -100px;
+    transform: rotate(10deg);
+    pointer-events: none;
+    mix-blend-mode: overlay;
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for a more balanced zine look */
+    gap: 40px;
     padding: 0 60px;
   }
 
   .project-card {
-    background: var(--white);
-    border: 1px solid #000;
-    border-radius: 10px;
-    overflow: hidden;
-    color: var(--dark);
+    background: var(--punk-white);
+    border: 3px solid var(--punk-black);
+    border-radius: 0;
+    overflow: visible; /* To allow tape to spill out */
+    color: var(--punk-black);
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s;
+    transition: all 0.3s;
+    position: relative;
+    box-shadow: 15px 15px 0px var(--punk-black);
   }
 
-  .project-card:hover { transform: translateY(-4px); }
+  /* Tape effect */
+  .project-card::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    top: -15px;
+    left: -20px;
+    transform: rotate(-15deg);
+    z-index: 5;
+    backdrop-filter: blur(2px);
+    border-left: 2px solid rgba(0,0,0,0.05);
+    border-right: 2px solid rgba(0,0,0,0.05);
+  }
+
+  .project-card:nth-child(even)::before {
+    left: auto;
+    right: -20px;
+    transform: rotate(15deg);
+  }
+
+  .project-card:hover { 
+    transform: translate(-5px, -5px);
+    box-shadow: 20px 20px 0px var(--red);
+  }
 
   .project-thumb {
-    height: 180px;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    height: 240px;
+    background: var(--punk-black);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 48px;
     position: relative;
     overflow: hidden;
+    border-bottom: 3px solid var(--punk-black);
   }
   .project-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: grayscale(1) contrast(1.2) brightness(0.9);
+    transition: all 0.5s ease;
+    mix-blend-mode: normal; /* Removed multiply for better visibility */
   }
 
-  .project-thumb::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(249,51,54,0.2) 0%, transparent 60%);
+  .project-card:hover .project-thumb img {
+    filter: grayscale(0) contrast(1.1) brightness(1);
+    mix-blend-mode: normal;
   }
 
   .project-thumb.java   { background: linear-gradient(135deg, #e65100 0%, #bf360c 100%); }
@@ -384,17 +525,20 @@
   }
 
   .project-body h3 {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: #111;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--punk-black);
+    text-transform: uppercase;
+    font-family: 'Staatliches', sans-serif;
   }
 
   .project-body p {
-    font-size: 13px;
-    color: #555;
-    line-height: 1.5;
+    font-size: 15px;
+    color: #1a1a1a; /* Darker for better contrast */
+    line-height: 1.4;
     flex: 1;
+    font-family: 'Special Elite', cursive;
   }
 
   .project-tags {
@@ -404,39 +548,67 @@
   }
 
   .tag {
-    background: var(--purple-bg);
-    border: 1px solid var(--purple-border);
-    border-radius: 12px;
+    background: var(--punk-black);
+    border: 1px solid var(--punk-black);
+    border-radius: 0;
     padding: 3px 10px;
-    font-size: 12px;
-    color: var(--purple-text);
-    font-weight: 500;
+    font-size: 11px;
+    color: var(--white);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   .project-btn {
-    background: var(--dark);
+    background: var(--punk-black);
     color: var(--white);
-    border: none;
-    padding: 12px 24px;
-    font-size: 14px;
+    border-top: 3px solid var(--punk-black);
+    padding: 15px 24px;
+    font-size: 16px;
     cursor: pointer;
     text-align: center;
     text-decoration: none;
     display: block;
-    font-family: 'Poppins', sans-serif;
-    transition: background 0.2s;
-    font-weight: 500;
+    font-family: 'Staatliches', sans-serif;
+    transition: all 0.2s;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
 
-  .project-btn:hover { background: var(--red); }
+  .project-btn:hover { 
+    background: var(--red); 
+    color: var(--white);
+  }
 
   /* ════════════════════════════════
     VALUES ROW
     ════════════════════════════════ */
   .values-section {
-    padding: 80px 0;
-    border-bottom: 1px solid #303030;
-    background: var(--bg);
+    padding: 120px 0;
+    border-bottom: 8px solid var(--punk-black);
+    background-color: var(--punk-yellow);
+    background-image: 
+      url("imgs/Random static.webp"),
+      radial-gradient(circle, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 400px, 12px 12px;
+    background-blend-mode: multiply, normal;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .values-section::before {
+    content: "CRITIC'S CHOICE: UNPARALLELED CREATIVITY MEETS TECHNICAL RIGOR! COLLABORATIVE SPIRIT SHINES THROUGH EVERY PIXEL.";
+    position: absolute;
+    font-family: 'Special Elite', cursive;
+    font-size: 60px;
+    color: var(--white);
+    opacity: 0.2; /* Adjusting opacity since it's now white on yellow */
+    width: 400px;
+    top: 50px;
+    left: 20px;
+    transform: rotate(5deg);
+    pointer-events: none;
   }
 
   .values-row {
@@ -459,33 +631,53 @@
   }
 
   .value-icon-circle {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f0ede8 0%, #e0d8cc 100%);
+    width: 200px;
+    height: 200px;
+    border-radius: 0;
+    background: var(--punk-black);
+    color: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 60px;
+    font-size: 80px;
+    transform: rotate(4deg);
+    border: 4px solid var(--red);
+    box-shadow: 10px 10px 0px var(--red);
   }
 
+  .value-item:nth-child(2) .value-icon-circle { transform: rotate(-3deg); }
+  .value-item:nth-child(3) .value-icon-circle { transform: rotate(2deg); }
+
   .value-item h3 {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 900;
     text-transform: uppercase;
-    color: #111;
+    color: var(--white);
+    font-family: 'Staatliches', sans-serif;
+    margin-top: 20px;
+    letter-spacing: 1px;
   }
 
   .value-item p {
-    font-size: 15px;
-    color: #444;
-    line-height: 1.6;
+    font-size: 16px;
+    color: var(--white);
+    line-height: 1.3;
+    font-family: 'Special Elite', cursive;
   }
 
   /* ════════════════════════════════
     SOBRE / ABOUT ME
     ════════════════════════════════ */
-  #sobre { padding-bottom: 80px; border-bottom: 1px solid #303030; }
+  #sobre { 
+    padding-top: 100px;
+    padding-bottom: 120px; 
+    border-bottom: 8px solid var(--red); 
+    background-color: var(--punk-black);
+    background-image: url("imgs/Random static.webp");
+    background-blend-mode: overlay;
+    position: relative;
+    overflow: hidden;
+  }
 
   .about-content {
     display: grid;
@@ -497,22 +689,24 @@
   }
 
   .about-photo-wrap {
-    border: 1px solid #000;
-    padding: 14px;
+    border: var(--punk-border-width) solid var(--punk-black);
+    padding: 10px 10px 40px;
     background: var(--white);
     display: inline-block;
-    border-radius: 4px;
+    border-radius: 0;
+    transform: rotate(-3deg);
+    box-shadow: var(--punk-shadow);
   }
 
   .about-photo {
     width: 300px;
     height: 340px;
-    background: linear-gradient(135deg, #2a3540 0%, #1a2530 100%);
+    background: var(--punk-black);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 80px;
-    border-radius: 4px;
+    font-size: 100px;
+    border-radius: 0;
   }
 
   .about-caption {
@@ -525,11 +719,17 @@
   .about-caption span { color: var(--red); }
 
   .about-info h2 {
-    font-size: 40px;
+    font-size: 56px;
     font-weight: 900;
     text-transform: uppercase;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     color: var(--white);
+    font-family: 'Staatliches', sans-serif !important;
+    background: var(--red);
+    display: inline-block;
+    padding: 10px 25px;
+    transform: rotate(1deg);
+    letter-spacing: 2px;
   }
 
   .about-info .subtitle {
@@ -540,10 +740,11 @@
   }
 
   .about-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #bbb;
-    margin-bottom: 16px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #eee;
+    margin-bottom: 20px;
+    font-family: 'Special Elite', cursive;
   }
 
   .about-info strong { color: var(--red); }
@@ -556,33 +757,60 @@
   }
 
   .about-badge {
-    background: rgba(249,51,54,0.12);
-    border: 1px solid rgba(249,51,54,0.3);
-    border-radius: 6px;
-    padding: 6px 14px;
-    font-size: 13px;
-    color: var(--red);
-    font-weight: 600;
+    background: var(--punk-black);
+    border: 2px solid var(--white);
+    border-radius: 0;
+    padding: 8px 18px;
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 800;
+    font-family: 'Staatliches', sans-serif;
+    letter-spacing: 1px;
+    transform: skew(-10deg);
   }
 
   /* ════════════════════════════════
     CONTACT SECTION
     ════════════════════════════════ */
   #contato {
-    background: var(--white);
-    padding: 80px 60px;
+    background: var(--punk-yellow);
+    background-image: 
+      url("imgs/Random static.webp"),
+      linear-gradient(45deg, rgba(249,51,54,0.05) 25%, transparent 25%, transparent 50%, rgba(249,51,54,0.05) 50%, rgba(249,51,54,0.05) 75%, transparent 75%, transparent);
+    background-size: 400px, 20px 20px;
+    padding: 120px 60px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 40px;
+    gap: 50px;
+    border-top: 8px solid var(--punk-black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contato::before {
+    content: "WANTED: NEW CHALLENGES! CONTACT NOW!";
+    position: absolute;
+    font-family: 'Oi', serif;
+    font-size: 150px;
+    color: var(--punk-black);
+    opacity: 0.04;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    white-space: nowrap;
+    pointer-events: none;
   }
 
   #contato h2 {
-    font-size: clamp(40px, 6vw, 90px);
+    font-size: clamp(50px, 10vw, 120px);
     font-weight: 900;
     text-transform: uppercase;
-    color: #111;
+    color: var(--red);
     text-align: center;
+    font-family: 'Oi', serif;
+    line-height: 0.9;
+    letter-spacing: -2px;
   }
 
   #contato > p {
@@ -600,41 +828,56 @@
   }
 
   .contact-link {
-    background: var(--dark);
+    background: var(--punk-black);
     color: var(--white);
     text-decoration: none;
-    padding: 16px 36px;
-    border-radius: 45px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: background 0.2s;
+    padding: 20px 40px;
+    border-radius: 0;
+    font-size: 18px;
+    font-weight: 900;
+    transition: all 0.1s;
     display: flex;
     align-items: center;
     gap: 10px;
+    border: 2px solid var(--white);
+    font-family: 'Staatliches', sans-serif;
+    letter-spacing: 1px;
+    box-shadow: 6px 6px 0px var(--red);
   }
 
-  .contact-link:hover             { background: var(--red); }
-  .contact-link.primary           { background: var(--red); }
-  .contact-link.primary:hover     { background: #d02326; }
+  .contact-link:hover { 
+    transform: translate(-3px, -3px); 
+    box-shadow: 10px 10px 0px var(--red);
+    background: var(--red); 
+    color: var(--punk-black);
+  }
+  .contact-link.primary { background: var(--red); color: var(--punk-black); border-color: var(--punk-black); }
+  .contact-link.primary:hover { background: var(--punk-black); color: var(--white); }
 
   /* ════════════════════════════════
     FOOTER
     ════════════════════════════════ */
   footer {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    padding: 50px 60px 30px;
+    background: var(--punk-black);
+    background-image: url("imgs/Random static.webp");
+    background-blend-mode: overlay;
+    border-top: 8px solid var(--red);
+    padding: 80px 60px 40px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 40px;
+    color: var(--white);
   }
 
   .footer-brand {
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 900;
     text-transform: uppercase;
+    font-family: 'Staatliches', sans-serif;
+    color: var(--white);
+    letter-spacing: 2px;
   }
 
   .footer-brand span { color: var(--red); }
@@ -652,12 +895,13 @@
   }
 
   .footer-col h4 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: #aaa;
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: var(--red);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    font-family: 'Staatliches', sans-serif;
   }
 
   .footer-col a {
@@ -672,13 +916,14 @@
   .footer-col a:hover { color: var(--white); }
 
   .footer-bottom {
-    border-top: 1px solid var(--border);
-    margin-top: 30px;
+    border-top: 2px solid #222;
+    margin-top: 40px;
     padding-top: 20px;
     text-align: center;
-    font-size: 13px;
-    color: #555;
+    font-size: 14px;
+    color: #666;
     width: 100%;
+    font-family: 'Special Elite', cursive;
   }
 
   /* ════════════════════════════════
@@ -686,22 +931,27 @@
     ════════════════════════════════ */
   .btn-red {
     background: var(--red);
-    color: #000;
-    border: 1px solid var(--border);
-    border-radius: 45px;
-    padding: 18px 32px;
-    font-size: 18px;
-    font-weight: 700;
+    color: var(--punk-black);
+    border: 3px solid var(--punk-black);
+    border-radius: 0;
+    padding: 20px 40px;
+    font-size: 20px;
+    font-weight: 900;
     cursor: pointer;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Staatliches', sans-serif;
     text-decoration: none;
     display: inline-block;
-    box-shadow: 0 4px 4px rgba(0,0,0,0.25);
-    transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 6px 6px 0px var(--punk-black);
+    transition: all 0.1s;
     align-self: flex-start;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
 
-  .btn-red:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-red:hover { 
+    transform: translate(-3px, -3px); 
+    box-shadow: 10px 10px 0px var(--punk-black);
+  }
 
   /* ════════════════════════════════
     ANIMATIONS

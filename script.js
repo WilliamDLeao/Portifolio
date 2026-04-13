@@ -156,7 +156,7 @@ function updateFonts() {
     char.style.transform = `scale(${1 + Math.random() * 0.05})`;
     setTimeout(() => {
       if (char) char.style.transform = 'scale(1)';
-    }, 100);
+    }, 1000);
   });
   
   // Troca as fontes a cada 200ms
